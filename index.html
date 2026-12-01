@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Zhang 张哲源</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site, relaxed but professional, plain first-person copy
+   IDEA a working portfolio: real photos from real events lead, the rest is a clean index
+   PICTURE a looping photo slideshow with slow zoom, captions and progress bars
+   COLOUR white ground, near-black ink, deep jade #17595c as the one working colour, warm grey panels
+   TYPE Plus Jakarta Sans (Latin) + Noto Sans SC (Chinese), heavy weights for titles
+   LAYOUT laptop: intro left, slideshow right in one first screen; phone: intro, slideshow, sections */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111413);
+--ink:light-dark(#141716,#ecefed);
+--soft:light-dark(#5a6261,#a3adab);
+--jade:light-dark(#17595c,#6fb3b0);
+--deep:light-dark(#0f3f42,#0b2a2c);
+--panel:light-dark(#f4f2ee,#1a1f1e);
+--line:light-dark(#e3e0da,#2a3130)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Plus Jakarta Sans","Noto Sans SC","PingFang SC","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em;margin:0;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:19px;letter-spacing:-.01em;font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+html[lang=en] .zh{display:none}
+html:not([lang=en]) .en{display:none}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.02em}
+.links{display:flex;gap:2px 22px;flex-wrap:wrap;margin-left:auto;font-size:15px;font-weight:500}
+.links a{text-decoration:none;padding:10px 0;color:var(--soft);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;background:var(--panel);border-radius:999px;padding:3px}
+.lang button{font:600 14px/1 inherit;font-family:inherit;border:0;background:none;color:var(--soft);padding:10px 15px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(24px,4vw,56px)}
+.hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em}
+.hero .sub{font-size:clamp(17px,1.5vw,19px);color:var(--soft);margin:22px 0 26px;max-width:30em}
+.facts{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:15px}
+.facts li{display:flex;gap:12px;align-items:baseline}
+.facts b{min-width:4.5em;color:var(--jade);font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--jade);color:#fff}
+.btn.ghost{border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.show{position:relative;aspect-ratio:4/3.2;border-radius:18px;overflow:hidden;background:var(--panel)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1;z-index:1}
+.slide img,.slide .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.on img,.slide.on .ph{animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.ph{display:grid;place-items:center;color:#fff;font-weight:700;font-size:clamp(18px,2vw,24px)}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:60px 22px 46px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff}
+.cap b{display:block;font-size:18px;line-height:1.3}
+.cap span{font-size:14px;opacity:.85}
+.bars{position:absolute;left:22px;right:22px;bottom:20px;z-index:3;display:flex;gap:6px}
+.bars button{flex:1;height:20px;border:0;background:none;padding:8px 0;cursor:pointer}
+.bars i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:0;background:#fff}
+.bars .done i::after{width:100%}
+.bars .cur i::after{animation:fill var(--dur) linear forwards}
+.paused .bars .cur i::after{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.arrows{position:absolute;top:16px;right:16px;z-index:3;display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#141716;font-size:18px;cursor:pointer;transition:transform .2s}
+.arrows button:hover{transform:scale(1.08)}
+.shownote{font-size:13px;color:var(--soft);margin-top:10px}
+.ticker{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin-top:clamp(40px,5vw,72px)}
+.track{display:flex;gap:44px;width:max-content;animation:roll 38s linear infinite;font-weight:700;font-size:clamp(17px,1.8vw,22px);color:var(--soft);white-space:nowrap}
+.track span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--jade);margin-right:44px;vertical-align:middle;transform:translateY(-2px)}
+@keyframes roll{to{transform:translateX(-50%)}}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.lead{font-size:18px}
+.me{margin:0 auto 28px;border-radius:18px;overflow:hidden;aspect-ratio:1;max-width:420px}
+.me img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .6s}
+.me:hover img{transform:scale(1.03)}
+.hello{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.hello img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 28%}
+.hello span{font-size:15px;color:var(--soft);font-weight:500}
+.aside{color:var(--soft)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl time{font-weight:700;color:var(--jade);white-space:nowrap;font-size:15px}
+.tl h3{font-size:17px}
+.tl p{margin:3px 0 0;color:var(--soft);font-size:15px}
+.tl .where{font-size:13.5px;color:var(--soft);font-weight:500}
+.panel{background:var(--panel)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.head p{color:var(--soft);max-width:32em;margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work{background:var(--bg);border-radius:14px;padding:28px;transition:transform .25s}
+.work:hover{transform:translateY(-4px)}
+.work p{color:var(--soft);font-size:15.5px;margin:10px 0 14px}
+.work ul{margin:0;padding:0;list-style:none;font-size:14.5px}
+.work li{padding:8px 0;border-top:1px solid var(--line)}
+.index{list-style:none;margin:0;padding:0}
+.index a{display:grid;grid-template-columns:110px minmax(0,1fr) 28px;gap:20px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line);text-decoration:none}
+.index li:last-child a{border-bottom:1px solid var(--line)}
+.index .kind{font-size:14px;color:var(--soft);font-weight:500}
+.index h3{font-size:clamp(18px,2vw,22px);transition:color .2s}
+.index p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.index .arr{color:var(--soft);transition:transform .25s,color .2s}
+.index a:hover h3,.index a:hover .arr{color:var(--jade)}
+.index a:hover .arr{transform:translateX(6px)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+.contact{background:var(--deep);color:#fff}
+.contact .lead{opacity:.88}
+.chan{list-style:none;margin:28px 0 0;padding:0}
+.chan a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid rgba(255,255,255,.18);text-decoration:none;font-weight:600}
+.chan a span:last-child{opacity:.6;font-weight:400;transition:transform .25s}
+.chan a:hover span:last-child{transform:translateX(5px);opacity:1}
+.wx{display:flex;align-items:center;gap:18px;margin-top:26px;padding:16px;border-radius:14px;background:rgba(255,255,255,.08)}
+.wx img{width:112px;height:112px;border-radius:8px;background:#fff;padding:6px;flex:none}
+.wx b{display:block;font-size:17px}
+.wx span span{opacity:.75;font-size:14.5px}
+.svc{list-style:none;margin:0;padding:0}
+.svc li{padding:20px 0;border-top:1px solid rgba(255,255,255,.18)}
+.svc b{font-size:17.5px}
+.svc p{opacity:.78;font-size:15px;margin:4px 0 0}
+footer{background:var(--deep);color:#fff}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px max(5vw,16px);font-size:14px;opacity:.7;border-top:1px solid rgba(255,255,255,.14)}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise.d2{animation-delay:.12s}.rise.d3{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.rise,.track,.slide.on img,.slide.on .ph{animation:none}.slide{transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%;justify-content:space-between}.lang{margin-left:auto}}
+@media(max-width:600px){.index a{grid-template-columns:minmax(0,1fr) 24px;gap:4px 12px}.index .kind{grid-column:1/-1}.tl li{grid-template-columns:56px minmax(0,1fr);gap:12px}.show{aspect-ratio:4/4.4}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Ethan Zhang</a>
+    <div class="links">
+      <a href="#about"><span class="zh">关于我</span><span class="en">About</span></a>
+      <a href="#now"><span class="zh">在做什么</span><span class="en">Work</span></a>
+      <a href="#stories"><span class="zh">文章与视频</span><span class="en">Stories</span></a>
+      <a href="#contact"><span class="zh">联系</span><span class="en">Contact</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lzh" type="button" aria-pressed="true">中</button>
+      <button id="len" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="band" id="top" style="padding-bottom:0">
+  <div class="wrap hero">
+    <div>
+      <div class="hello rise"><img src="img/ethan.jpg" alt=""><span><span class="zh">口译员 · 写作者</span><span class="en">Interpreter · Writer</span></span></div>
+      <h1 class="rise"><span class="zh">你好，我是张哲源</span><span class="en">Hi, I'm Ethan Zhang</span></h1>
+      <p class="sub rise d2"><span class="zh">中英口译员，学心理学出身，在澳洲读书、工作了几年。现在回国了，一边接口译，一边写东西、拍视频，记录人、工作和不同文化之间的那些事。</span><span class="en">I'm a Mandarin–English interpreter with a background in psychology. After several years studying and working in Australia, I'm back in China, interpreting, writing and making videos about people, work and life between cultures.</span></p>
+      <ul class="facts rise d3">
+        <li><b><span class="zh">职业</span><span class="en">Work</span></b><span><span class="zh">NAATI 认证中英口译员</span><span class="en">NAATI certified Mandarin–English interpreter</span></span></li>
+        <li><b><span class="zh">背景</span><span class="en">Background</span></b><span><span class="zh">心理学本科 · 昆士兰大学教育咨询硕士</span><span class="en">Psychology BSc · Master's in counselling, UQ</span></span></li>
+        <li><b><span class="zh">现在</span><span class="en">Now</span></b><span><span class="zh">远程口译、写作、做对谈视频</span><span class="en">Remote interpreting, writing, conversation videos</span></span></li>
+      </ul>
+      <div class="cta rise d3">
+        <a class="btn main" href="#contact"><span class="zh">联系我</span><span class="en">Get in touch</span></a>
+        <a class="btn ghost" href="#stories"><span class="zh">看看我写的</span><span class="en">Read my stories</span></a>
+      </div>
+    </div>
+    <div>
+      <div class="show" id="show" style="--dur:5s">
+        <div id="slides"></div>
+        <div class="arrows">
+          <button id="prev" type="button" aria-label="Previous">‹</button>
+          <button id="next" type="button" aria-label="Next">›</button>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+      
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <div>
+      <figure class="me"><img src="img/ethan.jpg" alt="Ethan Zhang"></figure>
+      <h2><span class="zh">关于我</span><span class="en">About me</span></h2>
+      <p class="lead" style="margin-top:22px"><span class="zh">石家庄人，00 年的。本科在新疆石河子大学读应用心理学，2023 年去布里斯班读昆士兰大学的教育学硕士，方向是咨询和职业指导。</span><span class="en">I'm from Shijiazhuang, born in 2000. I studied applied psychology at Shihezi University in Xinjiang, then moved to Brisbane in 2023 for a master's at the University of Queensland in guidance and counselling.</span></p>
+      <p class="aside"><span class="zh">毕业后在塔斯马尼亚做家庭咨询，在维州的学校做心理老师，后来转行做口译。比起做咨询，做口译让我更自在，也更有底气。但我关心的东西没变，还是人怎么生活、怎么做选择，以及换了一种文化之后，人会变成什么样。</span><span class="en">After graduating I worked as a family counsellor in Tasmania and in student wellbeing at a school in Victoria, then moved into interpreting, which suits me better. What I care about hasn't changed: how people live, how they make choices, and who they become in another culture.</span></p>
+      <p class="aside"><span class="zh">在澳洲这几年，我最大的收获是学会了自己做判断。</span><span class="en">The biggest thing Australia taught me was to make my own judgements.</span></p>
+    </div>
+    <ol class="tl" id="timeline"></ol>
+  </div>
+</section>
+
+<section class="band panel" id="now">
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="zh">在做什么</span><span class="en">What I do</span></h2>
+      <p><span class="zh">口译是我的工作，写东西和拍视频是我理解这些经历的方式。</span><span class="en">Interpreting is my job. Writing and video are how I make sense of it all.</span></p>
+    </div>
+    <div class="grid3" id="work"></div>
+  </div>
+</section>
+
+<section class="band" id="stories">
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="zh">文章与视频</span><span class="en">Stories</span></h2>
+      <p><span class="zh">写过、拍过的一些东西。</span><span class="en">Some things I've written and filmed.</span></p>
+    </div>
+    <ul class="index" id="pieces"></ul>
+    <p class="note"><span class="zh">各篇链接待补充。</span><span class="en">Links to be added.</span></p>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2><span class="zh">一起合作</span><span class="en">Let's work together</span></h2>
+      <p class="lead" style="margin-top:20px"><span class="zh">口译、翻译、内容合作都可以找我。想聊聊出国、回国或者换工作，也欢迎来找我。</span><span class="en">Reach out about interpreting, translation or content, or if you just want to talk about moving abroad, coming home, or changing careers.</span></p>
+      <ul class="chan" id="chan"></ul>
+      <div class="wx"><img src="img/wechat-qr.jpg" alt="WeChat Official Account QR code"><div><b><span class="zh">微信公众号</span><span class="en">WeChat Official Account</span></b><span><span class="zh">微信扫一扫关注</span><span class="en">Scan with WeChat to follow</span></span></div></div>
+    </div>
+    <ul class="svc" id="svc"></ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ethan Zhang 张哲源</span>
+    <span><span class="zh">中文 / English</span><span class="en">English / 中文</span></span>
+  </div>
+</footer>
+
+<script>
+{
+const T=(zh,en)=>`<span class="zh">${zh}</span><span class="en">${en}</span>`;
+
+const photos=[
+  {src:"img/p09.jpg",pos:"50% 60%",zh:"在布里斯班机场接新生",en:"Welcoming new students at Brisbane Airport",dzh:"昆士兰大学新生接机志愿者",den:"UQ airport welcome volunteer"},
+  {src:"img/p06.jpg",pos:"50% 50%",zh:"Diwali 排灯节活动",en:"Diwali at UQ",dzh:"昆士兰大学校园活动志愿者",den:"UQ campus event volunteer"},
+  {src:"img/p01.jpg",pos:"50% 35%",zh:"身体意象关注周",en:"Body Image Awareness Week",dzh:"昆士兰大学心理健康活动志愿者",den:"UQ wellbeing event volunteer"},
+  {src:"img/p03.jpg",pos:"50% 45%",zh:"免费晚餐志愿者",en:"Free dinner volunteer",dzh:"昆士兰大学学生活动",den:"UQ student event"}
+];
+const sl=document.getElementById('slides'),bars=document.getElementById('bars'),show=document.getElementById('show');
+sl.innerHTML=photos.map((p,i)=>`<div class="slide${i?'':' on'}">${p.src?`<img src="${p.src}" alt="" style="object-position:${p.pos}">`:`<div class="ph" style="background:${p.bg}">${T(p.zh,p.en)}</div>`}<div class="cap"><b>${T(p.zh,p.en)}</b><span>${T(p.dzh,p.den)}</span></div></div>`).join('');
+bars.innerHTML=photos.map((p,i)=>`<button type="button" aria-label="${i+1}"><i></i></button>`).join('');
+const slides=[...sl.children],bs=[...bars.children];
+let cur=0,timer=null;const DUR=5000;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=n=>{cur=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('on',i===cur));bs.forEach((b,i)=>{b.classList.remove('cur');b.classList.toggle('done',i<cur)});void bars.offsetWidth;bs[cur].classList.add('cur');restart()};
+const restart=()=>{clearTimeout(timer);if(!still&&!show.classList.contains('paused'))timer=setTimeout(()=>go(cur+1),DUR)};
+bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+show.addEventListener('mouseenter',()=>{show.classList.add('paused');clearTimeout(timer)});
+show.addEventListener('mouseleave',()=>{show.classList.remove('paused');go(cur+1)});
+show.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+let tx=null;show.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+show.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(cur+(d<0?1:-1));tx=null});
+go(0);
+
+const words=[["口译","Interpreting"],["心理学","Psychology"],["跨文化","Cross-cultural"],["对谈","Conversations"],["写作","Writing"],["职业选择","Career choices"],["迁移与回国","Moving & returning"],["道德经","Tao Te Ching"]];
+const w1=words.map(w=>`<span>${T(w[0],w[1])}</span>`).join('');
+document.getElementById('track').innerHTML=w1+w1;
+
+const timeline=[
+  ["2022","石河子大学","Shihezi University","应用心理学本科毕业","BSc in Applied Psychology","做过偏远地区大学生心理健康素养的研究。","Researched mental health literacy among students at a remote university."],
+  ["2023","昆士兰大学 · 布里斯班","UQ · Brisbane","教育学硕士（咨询与职业指导）","Master of Educational Studies","组织过国际学生互助小组，后来做学校的职业导师。","Ran a peer-support group for international students; later a career mentor."],
+  ["2025","CatholicCare · 塔斯马尼亚","CatholicCare · Tasmania","家庭与关系咨询师","Family & Relationship Counsellor","",""],
+  ["2026","Gippsland · 维州","Gippsland · Victoria","心理老师","Student Wellbeing Officer","",""],
+  ["2026","墨尔本","Melbourne","全职中英口译员","Full-time interpreter","医院、学校、驾照考试、老年照护评估。","Hospitals, schools, driving tests, aged care assessments."],
+  [T("现在","Now"),"中国","China","远程口译 + 内容创作","Remote interpreting + content","",""]
+];
+document.getElementById('timeline').innerHTML=timeline.map(r=>`<li><time>${r[0]}</time><div><div class="where">${T(r[1],r[2])}</div><h3>${T(r[3],r[4])}</h3>${r[5]?`<p>${T(r[5],r[6])}</p>`:''}</div></li>`).join('');
+
+const work=[
+  ["口译","Interpreting","主要做医疗、教育、社区服务和政府场景。翻准是基本功，我更在意的是让两边真的听懂对方。","Mostly healthcare, education, community and government. Accuracy is the baseline; what I care about is both sides actually understanding each other.",[["现场、电话、视频口译","On-site, phone and video"],["NAATI 认证","NAATI certified"]]],
+  ["写作与对谈","Writing & conversations","在小红书、公众号、Instagram、Facebook、YouTube 上写自己的经历，也找朋友坐下来聊天。","I write about my own experiences across Xiaohongshu, WeChat, Instagram, Facebook and YouTube, and sit down with friends to talk.",[["对谈系列《我们聊聊》","Between Us, a conversation series"],["口译员的一天","A day as an interpreter"]]],
+  ["Be Like Water","Be Like Water","一个英文系列，借《道德经》里的话聊现在人的烦恼。第一集讲上善若水。","An English series that uses lines from the Tao Te Ching to talk about modern worries. Episode one is about water.",[["道家思想和心理学","Taoism and psychology"],["英文视频","In English"]]]
+];
+document.getElementById('work').innerHTML=work.map(w=>`<article class="work"><h3>${T(w[0],w[1])}</h3><p>${T(w[2],w[3])}</p><ul>${w[4].map(x=>`<li>${T(x[0],x[1])}</li>`).join('')}</ul></article>`).join('');
+
+const pieces=[
+  ["文章","Essay","澳洲四年，我学会了自己做判断","Four years in Australia taught me to decide for myself","以前我习惯随大流，现在我会自己选。","I used to go along with everyone else. Now I choose for myself."],
+  ["视频","Video","在澳洲三年后，我为什么在考虑回国","Why I'm Thinking About Moving Back to China After 3 Years in Australia","关于永居、归属感，还有我不想让签证决定我的人生。","On PR, belonging, and not letting a visa run my life."],
+  ["笔记","Post","从心理咨询师到口译员","From counsellor to interpreter","换了行，反而更自在了。","Changing careers made me more at ease."],
+  ["视频","Video","Be Like Water · 上善若水","Be Like Water","《道德经》系列第一集。","Tao Te Ching series, episode one."],
+  ["对谈","Conversation","和咨询师 Veda 聊心理健康工作","Talking mental health work with Veda","聊了地区生活、移民、行业体制和职业认同。","Regional life, migration, the system and professional identity."],
+  ["长文","Long read","应试教育和我们的大脑","Exam culture and the brain","从神经可塑性、压力和主动学习的角度来聊。","Through neuroplasticity, stress and active learning."]
+];
+document.getElementById('pieces').innerHTML=pieces.map(p=>`<li><a href="#stories"><span class="kind">${T(p[0],p[1])}</span><div><h3>${T(p[2],p[3])}</h3><p>${T(p[4],p[5])}</p></div><span class="arr">→</span></a></li>`).join('');
+
+const chan=[
+  ["小红书","Xiaohongshu","https://xhslink.cn/o/FA1dzNZub9","Ethan"],
+  ["Instagram","Instagram","https://www.instagram.com/heyethanzhang","@heyethanzhang"],
+  ["TikTok","TikTok","https://www.tiktok.com/@heyethanzhang","@heyethanzhang"]
+];
+document.getElementById('chan').innerHTML=chan.map(c=>`<li><a href="${c[2]}" target="_blank" rel="noopener"><span>${T(c[0],c[1])} <small style="opacity:.6;font-weight:400;margin-left:6px">${c[3]}</small></span><span>↗</span></a></li>`).join('');
+
+const svc=[
+  ["远程中英口译","Remote interpreting","电话和视频口译，医疗、教育、社区和政府相关场景都能接。","Phone and video, across healthcare, education, community and government."],
+  ["翻译、本地化与字幕","Translation, localisation & subtitles","中英文件翻译，视频双语字幕，帮你把内容改成中文受众看得懂的样子。","Documents, bilingual subtitles, and adapting content for Chinese audiences."],
+  ["文化审阅","Cultural review","帮机构看看中文材料，华人社区能不能看懂、愿不愿意接受。","Checking whether Chinese materials will make sense to Chinese communities."],
+  ["职业与留学咨询","Career & study-abroad advice","我有咨询背景，可以陪你把出国、回国和工作的选择想清楚。","With a counselling background, I help you think through study, moving and work."],
+  ["内容合作","Content collaborations","对谈、跨文化话题的视频、双语内容。","Conversations, cross-cultural video, bilingual content."]
+];
+document.getElementById('svc').innerHTML=svc.map(s=>`<li><b>${T(s[0],s[1])}</b><p>${T(s[2],s[3])}</p></li>`).join('');
+
+const root=document.documentElement,bz=document.getElementById('lzh'),be=document.getElementById('len');
+const setLang=l=>{root.lang=l==='en'?'en':'zh-CN';bz.setAttribute('aria-pressed',l!=='en');be.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('ez-lang',l)}catch(e){}};
+bz.addEventListener('click',()=>setLang('zh'));be.addEventListener('click',()=>setLang('en'));
+let saved=null;try{saved=localStorage.getItem('ez-lang')}catch(e){}
+if(saved)setLang(saved);
+}
+</script>
+</body>
+</html>
