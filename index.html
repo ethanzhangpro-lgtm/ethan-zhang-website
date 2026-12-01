@@ -110,14 +110,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--jade);outline-offse
 .work ul{margin:0;padding:0;list-style:none;font-size:14.5px}
 .work li{padding:8px 0;border-top:1px solid var(--line)}
 .index{list-style:none;margin:0;padding:0}
-.index a{display:grid;grid-template-columns:110px minmax(0,1fr) 28px;gap:20px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line);text-decoration:none}
-.index li:last-child a{border-bottom:1px solid var(--line)}
+.index li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px 20px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}
+.index li:last-child{border-bottom:1px solid var(--line)}
 .index .kind{font-size:14px;color:var(--soft);font-weight:500}
-.index h3{font-size:clamp(18px,2vw,22px);transition:color .2s}
+.index h3{font-size:clamp(18px,2vw,22px)}
 .index p{margin:4px 0 0;color:var(--soft);font-size:15px}
-.index .arr{color:var(--soft);transition:transform .25s,color .2s}
-.index a:hover h3,.index a:hover .arr{color:var(--jade)}
-.index a:hover .arr{transform:translateX(6px)}
+.go{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.go a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.go a:hover{background:var(--jade);color:#fff}
+.soon{font-size:13px;color:var(--soft);white-space:nowrap}
 .note{font-size:13px;color:var(--soft);margin-top:18px}
 .contact{background:var(--deep);color:#fff}
 .contact .lead{opacity:.88}
@@ -141,7 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media(prefers-reduced-motion:reduce){.rise,.track,.slide.on img,.slide.on .ph{animation:none}.slide{transition:none}html{scroll-behavior:auto}}
 @media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%;justify-content:space-between}.lang{margin-left:auto}}
-@media(max-width:600px){.index a{grid-template-columns:minmax(0,1fr) 24px;gap:4px 12px}.index .kind{grid-column:1/-1}.tl li{grid-template-columns:56px minmax(0,1fr);gap:12px}.show{aspect-ratio:4/4.4}}
+@media(max-width:600px){.index li{grid-template-columns:minmax(0,1fr)}.go{justify-content:flex-start}.tl li{grid-template-columns:56px minmax(0,1fr);gap:12px}.show{aspect-ratio:4/4.4}}
 </style>
 </head>
 <body>
@@ -225,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <p><span class="zh">写过、拍过的一些东西。</span><span class="en">Some things I've written and filmed.</span></p>
     </div>
     <ul class="index" id="pieces"></ul>
-    <p class="note"><span class="zh">各篇链接待补充。</span><span class="en">Links to be added.</span></p>
+    
   </div>
 </section>
 
@@ -298,14 +299,15 @@ const work=[
 document.getElementById('work').innerHTML=work.map(w=>`<article class="work"><h3>${T(w[0],w[1])}</h3><p>${T(w[2],w[3])}</p><ul>${w[4].map(x=>`<li>${T(x[0],x[1])}</li>`).join('')}</ul></article>`).join('');
 
 const pieces=[
-  ["文章","Essay","澳洲四年，我学会了自己做判断","Four years in Australia taught me to decide for myself","以前我习惯随大流，现在我会自己选。","I used to go along with everyone else. Now I choose for myself."],
-  ["视频","Video","在澳洲三年后，我为什么在考虑回国","Why I'm Thinking About Moving Back to China After 3 Years in Australia","关于永居、归属感，还有我不想让签证决定我的人生。","On PR, belonging, and not letting a visa run my life."],
-  ["笔记","Post","从心理咨询师到口译员","From counsellor to interpreter","换了行，反而更自在了。","Changing careers made me more at ease."],
-  ["视频","Video","Be Like Water · 上善若水","Be Like Water","《道德经》系列第一集。","Tao Te Ching series, episode one."],
-  ["对谈","Conversation","和咨询师 Veda 聊心理健康工作","Talking mental health work with Veda","聊了地区生活、移民、行业体制和职业认同。","Regional life, migration, the system and professional identity."],
-  ["长文","Long read","应试教育和我们的大脑","Exam culture and the brain","从神经可塑性、压力和主动学习的角度来聊。","Through neuroplasticity, stress and active learning."]
+  ["视频","Video","离开澳洲","Leaving Australia","在澳洲生活了将近四年，这一次是真的要走了。","After nearly four years in Australia, this time I'm really leaving.",[["TikTok","https://www.tiktok.com/@heyethanzhang/video/7713158259590401300"],["Instagram","https://www.instagram.com/reel/DgRugqaPvj_/"]]],
+  ["笔记","Post","逃离了国内的内卷，却在澳洲陷入了另一种内耗","I escaped the rat race at home, then burned out in a different way in Australia","出国以后，压力换了一种样子。","Moving abroad didn't end the pressure. It just changed shape.",[["小红书","http://xhslink.com/o/4n4oQkOL5Jc"]]],
+  ["文章","Essay","澳洲四年，我学会了自己做判断","Four years in Australia taught me to decide for myself","以前我习惯随大流，现在我会自己选。","I used to go along with everyone else. Now I choose for myself.",[]],
+  ["笔记","Post","从心理咨询师到口译员","From counsellor to interpreter","换了行，反而更自在了。","Changing careers made me more at ease.",[]],
+  ["视频","Video","Be Like Water · 上善若水","Be Like Water","《道德经》系列第一集。","Tao Te Ching series, episode one.",[]],
+  ["对谈","Conversation","和咨询师 Veda 聊心理健康工作","Talking mental health work with Veda","聊了地区生活、移民、行业体制和职业认同。","Regional life, migration, the system and professional identity.",[]],
+  ["长文","Long read","应试教育和我们的大脑","Exam culture and the brain","从神经可塑性、压力和主动学习的角度来聊。","Through neuroplasticity, stress and active learning.",[]]
 ];
-document.getElementById('pieces').innerHTML=pieces.map(p=>`<li><a href="#stories"><span class="kind">${T(p[0],p[1])}</span><div><h3>${T(p[2],p[3])}</h3><p>${T(p[4],p[5])}</p></div><span class="arr">→</span></a></li>`).join('');
+document.getElementById('pieces').innerHTML=pieces.map(p=>`<li><span class="kind">${T(p[0],p[1])}</span><div><h3>${T(p[2],p[3])}</h3><p>${T(p[4],p[5])}</p></div><div class="go">${p[6].length?p[6].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join(''):`<span class="soon">${T('即将上线','Coming soon')}</span>`}</div></li>`).join('');
 
 const chan=[
   ["小红书","Xiaohongshu","https://xhslink.cn/o/FA1dzNZub9","Ethan"],
