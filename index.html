@@ -58,10 +58,29 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--jade);outline-offse
 .btn.main{background:var(--jade);color:#fff}
 .btn.ghost{border:1.5px solid var(--line)}
 .btn.ghost:hover{border-color:var(--ink)}
-.show{position:relative;aspect-ratio:4/3.2;border-radius:18px;overflow:hidden;background:var(--panel)}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.slide.on{opacity:1;z-index:1}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.frame{position:relative;padding:5px;border-radius:24px;background:conic-gradient(from var(--a),#17595c,#2ec4b6,#ffbf47,#ff6b6b,#9b5de5,#3a86ff,#17595c);animation:spin 6s linear infinite}
+.frame::after{content:"";position:absolute;inset:6px;border-radius:24px;background:inherit;filter:blur(22px);opacity:.45;z-index:-1}
+@keyframes spin{to{--a:360deg}}
+.show{position:relative;aspect-ratio:4/3.2;border-radius:19px;overflow:hidden;background:var(--panel);--c:#2ec4b6}
+.slide{position:absolute;inset:0;opacity:0;z-index:0}
+.slide.prev{opacity:1;z-index:1}
+.slide.on{opacity:1;z-index:2}
 .slide img,.slide .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.on.fx0{animation:fxCircle 1.1s cubic-bezier(.7,0,.2,1) both}
+.slide.on.fx1{animation:fxWipe 1.1s cubic-bezier(.7,0,.2,1) both}
+.slide.on.fx2{animation:fxSplit 1.1s cubic-bezier(.7,0,.2,1) both}
+.slide.on.fx3{animation:fxZoom 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fxCircle{from{clip-path:circle(0% at 70% 40%)}to{clip-path:circle(150% at 70% 40%)}}
+@keyframes fxWipe{from{clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+@keyframes fxSplit{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxZoom{from{opacity:0;transform:scale(1.18) rotate(-2deg)}to{opacity:1;transform:none}}
+.tint{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 25%,var(--c) 45%,color-mix(in srgb,var(--c) 40%,#fff) 52%,transparent 72%);mix-blend-mode:screen;opacity:0;transform:translateX(-100%)}
+.tint.go{animation:sweep 1.3s cubic-bezier(.6,0,.3,1)}
+@keyframes sweep{0%{opacity:.9;transform:translateX(-100%)}100%{opacity:0;transform:translateX(100%)}}
+.cap{border-left:4px solid var(--c);transition:border-color .6s}
+.slide.on .cap b,.slide.on .cap span{animation:capIn .7s .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes capIn{from{opacity:0;transform:translateY(14px)}}
 .slide.on img,.slide.on .ph{animation:kb 7s ease-out forwards}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .ph{display:grid;place-items:center;color:#fff;font-weight:700;font-size:clamp(18px,2vw,24px)}
@@ -139,7 +158,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 .rise.d2{animation-delay:.12s}.rise.d3{animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@media(prefers-reduced-motion:reduce){.rise,.track,.slide.on img,.slide.on .ph{animation:none}.slide{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.rise,.track,.slide.on img,.slide.on .ph,.slide.on,.frame,.tint.go,.slide.on .cap b,.slide.on .cap span{animation:none!important}html{scroll-behavior:auto}}
 @media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%;justify-content:space-between}.lang{margin-left:auto}}
 @media(max-width:600px){.index li{grid-template-columns:minmax(0,1fr)}.go{justify-content:flex-start}.tl li{grid-template-columns:56px minmax(0,1fr);gap:12px}.show{aspect-ratio:4/4.4}}
@@ -180,14 +199,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       </div>
     </div>
     <div>
-      <div class="show" id="show" style="--dur:5s">
+      <div class="frame"><div class="show" id="show" style="--dur:5s">
         <div id="slides"></div>
+        <div class="tint" id="tint"></div>
         <div class="arrows">
           <button id="prev" type="button" aria-label="Previous">‹</button>
           <button id="next" type="button" aria-label="Next">›</button>
         </div>
         <div class="bars" id="bars"></div>
-      </div>
+      </div></div>
       
     </div>
   </div>
@@ -265,7 +285,8 @@ bars.innerHTML=photos.map((p,i)=>`<button type="button" aria-label="${i+1}"><i><
 const slides=[...sl.children],bs=[...bars.children];
 let cur=0,timer=null;const DUR=5000;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const go=n=>{cur=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('on',i===cur));bs.forEach((b,i)=>{b.classList.remove('cur');b.classList.toggle('done',i<cur)});void bars.offsetWidth;bs[cur].classList.add('cur');restart()};
+const hues=['#2ec4b6','#ff6b6b','#ffbf47','#9b5de5','#3a86ff'];const tint=document.getElementById('tint');let first=true;
+const go=n=>{const was=cur;cur=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.remove('on','prev','fx0','fx1','fx2','fx3');if(i===was&&!first&&i!==cur)s.classList.add('prev')});void sl.offsetWidth;slides[cur].classList.add('on','fx'+(cur%4));show.style.setProperty('--c',hues[cur%hues.length]);if(!first){tint.classList.remove('go');void tint.offsetWidth;tint.classList.add('go')}first=false;bs.forEach((b,i)=>{b.classList.remove('cur');b.classList.toggle('done',i<cur)});void bars.offsetWidth;bs[cur].classList.add('cur');restart()};
 const restart=()=>{clearTimeout(timer);if(!still&&!show.classList.contains('paused'))timer=setTimeout(()=>go(cur+1),DUR)};
 bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
